@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrainQuest – Learn by Playing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="grid"></i></div>
+<div class="loader" id="loader" hidden><div class="dots"><i></i><i></i><i></i></div><p>Preparing your quest…</p></div>
+<div class="toast" id="toast" role="status"></div>
+
+<nav class="nav">
+  <a class="logo" href="#" id="logo"><svg width="30" height="30" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="var(--amber)"/><path d="M4 16l5-8 4 5 3-4 4 7" fill="none" stroke="#0a1620" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>BrainQuest</a>
+  <div class="links"><a href="#topics">Topics</a><a href="#daily">Daily</a><a href="#progress">Progress</a></div>
+  <div class="tools">
+    <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">🔊</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<main>
+<!-- HOME -->
+<section class="view" id="home">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="pill">Free quizzes · Instant explanations</p>
+      <h1>Train your brain. Climb the leaderboard of one.</h1>
+      <p class="sub">Timed quizzes across space, code, science and the world. Every answer comes with the reason behind it, so you learn something even when you miss.</p>
+      <div class="cta">
+        <a class="btn primary" href="#topics" id="startBtn">Start a quiz</a>
+        <button class="btn ghost" id="dailyHero">Today's challenge</button>
+      </div>
+      <dl class="facts"><div><dt id="fQ">0</dt><dd>Questions</dd></div><div><dt id="fT">0</dt><dd>Categories</dd></div><div><dt>3</dt><dd>Difficulty levels</dd></div></dl>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="mock">
+        <div class="mock-top"><span>Space</span><b>00:14</b></div>
+        <div class="mock-bar"><i></i></div>
+        <p>Which planet is known as the Red Planet?</p>
+        <div class="mo">A &nbsp;Venus</div><div class="mo ok">B &nbsp;Mars ✓</div><div class="mo">C &nbsp;Jupiter</div>
+      </div>
+      <div class="float f1">🔥 5 streak</div><div class="float f2">+15 pts</div>
+    </div>
+  </div>
+
+  <div class="section" id="topics">
+    <div class="sec-head"><h2>Choose a topic</h2>
+      <div class="seg" id="lvlSeg" role="group" aria-label="Difficulty">
+        <button data-l="all" class="on">All</button><button data-l="e">Easy</button><button data-l="m">Medium</button><button data-l="h">Hard</button>
+      </div></div>
+    <div class="topics" id="topicGrid"></div>
+  </div>
+
+  <div class="section split" id="daily">
+    <div class="daily"><p class="pill amber">Daily challenge</p><h2>Five mixed questions. One shot a day.</h2><p class="sub" id="dailyNote"></p><button class="btn primary" id="dailyBtn">Play today's challenge</button></div>
+    <div class="badges-box" id="progress"><h3>Achievements</h3><div class="badges" id="badges"></div></div>
+  </div>
+
+  <div class="section"><h2>Recent quizzes</h2><div class="hist" id="hist"></div></div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="quiz" hidden>
+  <div class="q-top">
+    <button class="btn ghost small" id="quitBtn">← Quit</button>
+    <span class="q-meta" id="qMeta"></span>
+    <span class="q-score">⭐ <b id="qScore">0</b> <span id="qStreak" class="streak"></span></span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <article class="qcard" id="qcard">
+    <div class="q-row"><span class="lvl" id="qLvl"></span><div class="timer" id="timer"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle id="tRing" cx="18" cy="18" r="15"/></svg><b id="tNum">20</b></div></div>
+    <h2 id="qText" tabindex="-1"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="explain" id="explain" hidden><b id="exHead"></b><p id="exText"></p></div>
+    <div class="q-actions"><span class="hint">Keys: 1–4 select · Enter confirm</span><button class="btn primary" id="submitBtn" disabled>Submit answer</button></div>
+  </article>
+</section>
+
+<!-- RESULTS -->
+<section class="view" id="results" hidden>
+  <div class="res">
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle id="rRing" cx="60" cy="60" r="52"/></svg><div><b id="rPct">0%</b><span>accuracy</span></div></div>
+    <div class="res-body">
+      <p class="pill amber" id="rTopic"></p>
+      <h2 id="rMsg"></h2>
+      <p class="sub" id="rSub"></p>
+      <div class="stat4">
+        <div><b id="rScore">0</b><span>Points</span></div><div><b id="rOk">0</b><span>Correct</span></div>
+        <div><b id="rBad">0</b><span>Incorrect</span></div><div><b id="rTime">0:00</b><span>Time</span></div>
+      </div>
+      <div class="cta"><button class="btn primary" id="reviewBtn">Review answers</button><button class="btn ghost" id="retakeBtn">Retake quiz</button><button class="btn ghost" id="homeBtn">Home</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEW -->
+<section class="view" id="review" hidden>
+  <div class="sec-head"><h2>Answer review</h2><button class="btn ghost small" id="backRes">← Back to results</button></div>
+  <div class="rev" id="revList"></div>
+</section>
+</main>
+
+<footer class="foot"><div><b>BrainQuest</b><p>Quick quizzes that explain themselves.</p></div><p>Built with HTML, CSS &amp; JavaScript · Progress is saved on this device only.</p></footer>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
